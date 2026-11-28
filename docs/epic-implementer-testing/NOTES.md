@@ -229,3 +229,5 @@ UI. The recommendation should be consistent with itself.
       guide implementation, but the reviewer won't flag violations.
 - [x] ~~CI runs Playwright~~ — decided against; the epic's local test gate covers it.
 - [x] `unit_testing_instructions` tailored.
+
+BAPI-1843 merge-method probe 45422ad4c6b4.
