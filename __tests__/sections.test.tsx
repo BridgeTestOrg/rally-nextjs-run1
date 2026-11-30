@@ -4,7 +4,8 @@ import Page from '@/app/page'
 import { content } from '@/lib/content'
 
 // Only app/page.tsx imports the section shells (later tickets replace those
-// folders), so the shells are exercised through the page.
+// folders), so the shells are exercised through the page. The waitlist is no
+// longer a shell (RNX-12); its section is covered in __tests__/waitlist-ui.test.tsx.
 function renderPage() {
   const searchParams = new Proxy(new Promise<Record<string, string | string[] | undefined>>(() => {}), {
     get() {
@@ -17,7 +18,6 @@ function renderPage() {
 test.each([
   ['live', content.live],
   ['courts', content.finder],
-  ['waitlist', content.waitlist],
 ] as const)('#%s shell renders only its eyebrow and heading', (id, copy) => {
   const { container } = renderPage()
   const section = container.querySelector<HTMLElement>(`section#${id}`)!
@@ -27,7 +27,7 @@ test.each([
   expect(section.querySelectorAll('form, input, button, a')).toHaveLength(0)
 })
 
-test('the waitlist shell uses the dark heading tone', () => {
+test('the waitlist section uses the dark heading tone', () => {
   renderPage()
   expect(screen.getByText(content.waitlist.eyebrow).className).toContain('text-ball')
 })
