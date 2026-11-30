@@ -1,10 +1,14 @@
 // @vitest-environment node
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
 import { afterEach, describe, expect, test, vi } from 'vitest'
-import raw from '@/data/courts.json'
 import { courtsApi, getCourts, openingHours, validateCourtsData } from '@/lib/courts'
 import { parseFilters } from '@/lib/filters'
 
 const RALLY_NOW = new Date('2026-11-17T17:40:00-07:00')
+
+// Read as text: only lib/courts.ts may import the court file.
+const RAW_TEXT = readFileSync(path.resolve('data/courts.json'), 'utf8')
 
 // A loosely typed, deep copy of the real file, so a test can break one field.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -12,7 +16,7 @@ type Mutable = any
 
 /** A deep, independent copy of the real file to break in one place. */
 function copy(): Mutable {
-  return JSON.parse(JSON.stringify(raw))
+  return JSON.parse(RAW_TEXT)
 }
 
 afterEach(() => {
