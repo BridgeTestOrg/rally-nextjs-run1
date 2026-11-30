@@ -1,0 +1,58 @@
+.faq__list {
+  max-width: 760px;
+  margin-top: 28px;
+}
+
+.faq__item {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.faq__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-sizing: border-box;
+  min-height: 64px;
+  padding: 12px 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+/* Hide the native marker; the disclosure semantics stay native. */
+.faq__summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq__summary::marker {
+  content: "";
+}
+
+/* CSS plus sign; becomes a minus when open. */
+.faq__summary::after {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background:
+    linear-gradient(var(--color-court-2), var(--color-court-2)) center / 14px 3px no-repeat,
+    linear-gradient(var(--color-court-2), var(--color-court-2)) center / 3px 14px no-repeat;
+}
+
+.faq__item[open] > .faq__summary::after {
+  background: linear-gradient(var(--color-court-2), var(--color-court-2)) center / 14px 3px
+    no-repeat;
+}
+
+.faq__answer {
+  margin: 0;
+  padding: 0 0 20px;
+  max-width: 680px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--color-muted);
+}

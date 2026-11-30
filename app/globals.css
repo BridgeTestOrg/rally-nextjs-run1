@@ -1,26 +1,110 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Rally design tokens (rally-brief/design/styles.md). Light only: the comps
+ * have no dark variant. Breakpoints apply "at or below" 1024/768/520px, so
+ * use the inclusive variants below rather than Tailwind's max-lg/max-md,
+ * which exclude the boundary width.
+ */
+@theme {
+  --color-ground: #f5f7f2;
+  --color-paper: #ffffff;
+  --color-ink: #0f2a1f;
+  --color-muted: #4a5d53;
+  --color-line: #d9e1da;
+  --color-court: #14532d;
+  --color-court-2: #1e6b3d;
+  --color-ball: #d4f25c;
+  --color-ball-ink: #2b3a06;
+  --color-on-court: #cfe3d5;
+  --color-on-court-strong: #e4f1e7;
+  --color-error: #b42318;
+  --color-focus: #2563eb;
+  --color-badge-green-bg: #dcf5d0;
+  --color-badge-green-text: #1b5e20;
+  --color-badge-amber-bg: #ffe9b8;
+  --color-badge-amber-text: #7a4b00;
+  --color-badge-grey-bg: #e6e9ee;
+  --color-badge-grey-text: #3b4250;
+
+  --radius-input: 10px;
+  --radius-card: 14px;
+  --radius-court: 22px;
+  --radius-pill: 999px;
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* Inclusive breakpoints: these also match at exactly 1024/768/520px. */
+@custom-variant at-lg (@media (max-width: 1024px));
+@custom-variant at-md (@media (max-width: 768px));
+@custom-variant at-sm (@media (max-width: 520px));
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Shared content container: 1160px including its 24px gutter (16px at
+     ≤520px), so content spans 1112px at desktop widths, as in the comps. */
+  .rally-container {
+    box-sizing: border-box;
+    max-width: 1160px;
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+
+  /* Shared section padding: 72px (56px at ≤768px). */
+  .rally-section {
+    padding-block: 72px;
+  }
+
+  /* Button spinner. Lives in a layer so the reduced-motion guard wins. */
+  .rally-spinner {
+    animation: rally-spin 0.8s linear infinite;
+  }
+}
+
+@media (max-width: 768px) {
+  .rally-section {
+    padding-block: 56px;
+  }
+}
+
+@media (max-width: 520px) {
+  .rally-container {
+    padding-inline: 16px;
+  }
+}
+
+@keyframes rally-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* Unlayered, so it overrides every layered animation without !important. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none;
+  }
 }
