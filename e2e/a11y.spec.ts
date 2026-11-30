@@ -126,3 +126,30 @@ for (const width of [768, 390]) {
     })
   })
 }
+
+test.describe('built styles', () => {
+  test('the hero card badge uses the styles.md green pair', async ({ page }) => {
+    await page.goto('/')
+    const badge = page.locator('[data-active] [data-variant="open"]').filter({ visible: true })
+    await expect(badge).toHaveCount(1)
+    await expect(badge).toHaveCSS('background-color', 'rgb(220, 245, 208)')
+    await expect(badge).toHaveCSS('color', 'rgb(27, 94, 32)')
+    await expect(badge).toHaveCSS('border-radius', '999px')
+  })
+
+  test('the spinner spins at 0.8s and stops under prefers-reduced-motion', async ({ page }) => {
+    await page.goto('/')
+    const spinnerAnimation = () =>
+      page.evaluate(() => {
+        const el = document.createElement('span')
+        el.className = 'rally-spinner'
+        document.body.appendChild(el)
+        const { animationName, animationDuration } = getComputedStyle(el)
+        el.remove()
+        return { animationName, animationDuration }
+      })
+    expect(await spinnerAnimation()).toEqual({ animationName: 'rally-spin', animationDuration: '0.8s' })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    expect((await spinnerAnimation()).animationName).toBe('none')
+  })
+})
