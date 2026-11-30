@@ -1,8 +1,8 @@
 import { expect, test } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import Page from '../app/page'
+import { Hero } from '../app/_components/Hero'
 
 test('home page renders a heading', () => {
-  render(<Page />)
+  render(<Hero />)
   expect(screen.getByRole('heading', { level: 1 })).toBeDefined()
 })

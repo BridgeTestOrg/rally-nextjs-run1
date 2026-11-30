@@ -1,0 +1,53 @@
+/*
+ * Every card state shares one grid cell. Inactive states keep their layout
+ * (same typography and wrapping) but are invisible, so the card is always as
+ * tall as its tallest state at the current width and text size, and swapping
+ * states never shifts the layout. Nothing is clamped or truncated.
+ */
+
+.card {
+  display: grid;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 12%);
+}
+
+.variant {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.inactive {
+  visibility: hidden;
+}
+
+.badge {
+  flex: none;
+  margin-top: 2px;
+}
+
+.text {
+  min-width: 0;
+}
+
+.name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.line {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
