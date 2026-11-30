@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
-import styles from "./CourtArt.module.css";
+// Plain CSS with a component prefix: next.config.ts routes every *.css file
+// through the Tailwind loader as global CSS, so CSS Modules are not used here.
+import "./CourtArt.css";
 
 type CourtArtProps = {
   /** Accessible name for the drawing (`content.hero.courtArtLabel`). */
@@ -15,17 +17,17 @@ type CourtArtProps = {
  */
 export function CourtArt({ label, children }: CourtArtProps) {
   return (
-    <div className={styles.wrapper}>
-      <div className={styles.spacer} aria-hidden="true" />
-      <div role="img" aria-label={label} className={styles.court}>
-        <span className={`${styles.centre} ${styles.centreTop}`} />
-        <span className={`${styles.kitchen} ${styles.kitchenTop}`} />
-        <span className={styles.net} />
-        <span className={`${styles.kitchen} ${styles.kitchenBottom}`} />
-        <span className={`${styles.centre} ${styles.centreBottom}`} />
-        <span className={styles.ball} />
+    <div className="court-art">
+      <div className="court-art__spacer" aria-hidden="true" />
+      <div role="img" aria-label={label} className="court-art__drawing">
+        <span className="court-art__centre court-art__centre--top" />
+        <span className="court-art__kitchen court-art__kitchen--top" />
+        <span className="court-art__net" />
+        <span className="court-art__kitchen court-art__kitchen--bottom" />
+        <span className="court-art__centre court-art__centre--bottom" />
+        <span className="court-art__ball" />
       </div>
-      {children ? <div className={styles.card}>{children}</div> : null}
+      {children ? <div className="court-art__card">{children}</div> : null}
     </div>
   );
 }

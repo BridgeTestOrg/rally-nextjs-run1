@@ -57,9 +57,10 @@
 }
 
 @layer components {
-  /* Shared content container: 1160px with a 24px gutter (16px at ≤520px). */
+  /* Shared content container: 1160px including its 24px gutter (16px at
+     ≤520px), so content spans 1112px at desktop widths, as in the comps. */
   .rally-container {
-    box-sizing: content-box;
+    box-sizing: border-box;
     max-width: 1160px;
     margin-inline: auto;
     padding-inline: 24px;

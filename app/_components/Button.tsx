@@ -7,7 +7,7 @@ import type {
 export type ButtonVariant = "ball" | "ghost" | "court";
 
 const BASE =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-pill px-6 py-2 text-center font-sans text-base font-bold leading-tight no-underline transition-colors";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-pill px-6 py-2 text-center font-sans text-base font-bold leading-tight no-underline transition-[background-color,color]";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   ball: "bg-ball text-ball-ink hover:bg-[#c6e64a]",

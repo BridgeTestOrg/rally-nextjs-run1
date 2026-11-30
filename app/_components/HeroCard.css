@@ -5,7 +5,7 @@
  * states never shifts the layout. Nothing is clamped or truncated.
  */
 
-.card {
+.hero-card {
   display: grid;
   box-sizing: border-box;
   padding: 14px 16px;
@@ -15,7 +15,7 @@
   box-shadow: 0 6px 18px rgb(0 0 0 / 12%);
 }
 
-.variant {
+.hero-card__state {
   grid-area: 1 / 1;
   display: flex;
   align-items: flex-start;
@@ -23,20 +23,20 @@
   min-width: 0;
 }
 
-.inactive {
+.hero-card__state--inactive {
   visibility: hidden;
 }
 
-.badge {
+.hero-card__badge {
   flex: none;
   margin-top: 2px;
 }
 
-.text {
+.hero-card__text {
   min-width: 0;
 }
 
-.name {
+.hero-card__name {
   margin: 0;
   font-size: 15px;
   font-weight: 700;
@@ -44,7 +44,7 @@
   overflow-wrap: anywhere;
 }
 
-.line {
+.hero-card__line {
   margin: 4px 0 0;
   font-size: 14px;
   line-height: 1.45;

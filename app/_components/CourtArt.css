@@ -5,22 +5,22 @@
  * the wrapper grows if the card ever needs more room (text zoom, wrapping).
  */
 
-.wrapper {
+.court-art {
   position: relative;
   display: grid;
   width: 100%;
 }
 
-.spacer,
-.card {
+.court-art__spacer,
+.court-art__card {
   grid-area: 1 / 1;
 }
 
-.spacer {
+.court-art__spacer {
   aspect-ratio: 4 / 5;
 }
 
-.court {
+.court-art__drawing {
   position: absolute;
   inset: 0;
   box-sizing: border-box;
@@ -31,15 +31,15 @@
   box-shadow: 0 30px 60px rgb(0 0 0 / 25%);
 }
 
-.net,
-.kitchen,
-.centre,
-.ball {
+.court-art__net,
+.court-art__kitchen,
+.court-art__centre,
+.court-art__ball {
   position: absolute;
   display: block;
 }
 
-.net {
+.court-art__net {
   top: 50%;
   left: 0;
   right: 0;
@@ -48,39 +48,39 @@
   background: #ffffff;
 }
 
-.kitchen {
+.court-art__kitchen {
   left: 0;
   right: 0;
   height: 3px;
   background: rgb(255 255 255 / 80%);
 }
 
-.kitchenTop {
+.court-art__kitchen--top {
   top: 32%;
 }
 
-.kitchenBottom {
+.court-art__kitchen--bottom {
   top: 68%;
 }
 
-.centre {
+.court-art__centre {
   left: 50%;
   width: 3px;
   transform: translateX(-50%);
   background: rgb(255 255 255 / 80%);
 }
 
-.centreTop {
+.court-art__centre--top {
   top: 0;
   height: 32%;
 }
 
-.centreBottom {
+.court-art__centre--bottom {
   top: 68%;
   bottom: 0;
 }
 
-.ball {
+.court-art__ball {
   top: 20%;
   right: 22%;
   width: 34px;
@@ -91,7 +91,7 @@
 }
 
 /* The card sits 16px inside the 6px border on the left, right and bottom. */
-.card {
+.court-art__card {
   position: relative;
   z-index: 1;
   align-self: end;
@@ -101,7 +101,7 @@
 }
 
 @media (max-width: 768px) {
-  .spacer {
+  .court-art__spacer {
     aspect-ratio: 16 / 10;
   }
 }

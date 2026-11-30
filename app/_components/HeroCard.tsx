@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import type { Content } from "@/lib/content";
 import { Badge } from "./Badge";
-import styles from "./HeroCard.module.css";
+import "./HeroCard.css";
 
 type Card = Content["hero"]["card"];
 type ZoneKey = keyof Card["byTimeZone"];
@@ -49,21 +49,21 @@ export function HeroCard({ card }: { card: Card }) {
   ];
 
   return (
-    <div className={styles.card} data-active={activeKey}>
+    <div className="hero-card" data-active={activeKey}>
       {variants.map((variant) => {
         const active = variant.key === activeKey;
         return (
           <div
             key={variant.key}
-            className={active ? styles.variant : `${styles.variant} ${styles.inactive}`}
+            className={active ? "hero-card__state" : "hero-card__state hero-card__state--inactive"}
             aria-hidden={active ? undefined : true}
           >
-            <Badge variant="open" className={styles.badge}>
+            <Badge variant="open" className="hero-card__badge">
               {variant.badge}
             </Badge>
-            <div className={styles.text}>
-              <p className={styles.name}>{variant.name}</p>
-              <p className={styles.line}>{variant.line}</p>
+            <div className="hero-card__text">
+              <p className="hero-card__name">{variant.name}</p>
+              <p className="hero-card__line">{variant.line}</p>
             </div>
           </div>
         );

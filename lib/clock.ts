@@ -12,7 +12,7 @@ function daysInMonth(year: number, month: number): number {
 function invalid(): Error {
   // Never echo the configured value: name the variable and the expected shape.
   return new Error(
-    "RALLY_NOW must be an ISO 8601 date-time with an explicit offset (Z or ±HH:MM), e.g. 2026-11-17T17:40:00-07:00",
+    "RALLY_NOW must be an ISO 8601 date-time with an explicit offset (Z or ±HH:MM)",
   );
 }
 

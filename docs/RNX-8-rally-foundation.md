@@ -49,7 +49,7 @@ land on a real anchor.
   All card states share one grid cell, with inactive states invisible and
   `aria-hidden`, so the card is as tall as its tallest state and the swap
   causes no layout shift.
-- **Court drawing.** `CourtArt` is markup plus `CourtArt.module.css`. Only the
+- **Court drawing.** `CourtArt` is markup plus `CourtArt.css`, a plain stylesheet with `court-art` prefixed class names (CSS Modules are not used because `next.config.ts` routes every `*.css` file through the Tailwind loader as global CSS). Only the
   drawing layer has `role="img"` and the label, and the card is its sibling,
   so its text stays readable to assistive technology.
 - **Shared controls.** `Badge` (seven status variants with the `styles.md`
