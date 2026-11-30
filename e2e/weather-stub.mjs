@@ -179,9 +179,14 @@ function emptyCounts() {
 
 /**
  * Create (but do not start) the stub server for one scenario. `origin()`
- * gives the base URL for links.
+ * gives the base URL for links. `delays` exists for the stub's own unit
+ * tests; the e2e servers always use the defaults.
  */
-export function createStubServer(origin, scenario = 'ok') {
+export function createStubServer(
+  origin,
+  scenario = 'ok',
+  { slowMs = SLOW_HOURLY_MS, timeoutMs = TIMEOUT_DELAY_MS } = {},
+) {
   if (!SCENARIOS.includes(scenario)) throw new Error(`weather-stub: unknown scenario ${JSON.stringify(scenario)}`)
   const hits = { points: emptyCounts(), hourly: emptyCounts(), userAgent: { CO: null, CA: null, NJ: null } }
   const timers = new Set()
@@ -210,7 +215,7 @@ export function createStubServer(origin, scenario = 'ok') {
         fails
           ? send(res, 500, { error: 'stub failure', city })
           : send(res, 200, { properties: { forecastHourly: `${origin()}/gridpoints/${city}/hourly` } })
-      return scenario === 'weather-timeout' ? later(TIMEOUT_DELAY_MS, respond) : respond()
+      return scenario === 'weather-timeout' ? later(timeoutMs, respond) : respond()
     }
 
     const hourly = HOURLY.exec(pathname)
@@ -219,8 +224,8 @@ export function createStubServer(origin, scenario = 'ok') {
       hits.hourly[city] += 1
       hits.userAgent[city] = req.headers['user-agent'] ?? null
       const respond = () => send(res, 200, { properties: { periods: hourlyPeriods(city) } })
-      if (scenario === 'weather-timeout') return later(TIMEOUT_DELAY_MS, respond)
-      if (scenario === 'weather-slow') return later(SLOW_HOURLY_MS, respond)
+      if (scenario === 'weather-timeout') return later(timeoutMs, respond)
+      if (scenario === 'weather-slow') return later(slowMs, respond)
       return respond()
     }
 
@@ -237,9 +242,9 @@ export function createStubServer(origin, scenario = 'ok') {
  * Start the stub on `port` (0 picks a free port) for `scenario`. Resolves to
  * { server, port, url, scenario }.
  */
-export function startStub(port = DEFAULT_PORT, host = '127.0.0.1', scenario = 'ok') {
+export function startStub(port = DEFAULT_PORT, host = '127.0.0.1', scenario = 'ok', delays = {}) {
   let url = ''
-  const server = createStubServer(() => url, scenario)
+  const server = createStubServer(() => url, scenario, delays)
   return new Promise((resolve, reject) => {
     server.once('error', reject)
     server.listen(port, host, () => {
