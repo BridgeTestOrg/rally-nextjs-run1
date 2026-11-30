@@ -16,6 +16,9 @@ The `#waitlist` section went from Foundation's heading-only shell to the working
 | `app/_sections/waitlist/Section.tsx` | Lead, perks and the form card on the court-green band. |
 | `next.config.ts` | `outputFileTracingIncludes: { '/*': ['./migrations/**/*.sql'] }`. |
 | `__tests__/sections.test.tsx` | The waitlist is no longer a shell, so it left the "shell renders only its heading" table. |
+| `__tests__/waitlist.test.ts` | Node-environment tests on temp databases: migration, validation, `join()` (incl. a 20-worker concurrent insert), duplicate mapping and the action's error paths. |
+| `__tests__/waitlist-ui.test.tsx` | jsdom tests for the section, form states, focus, live regions, double-submit guard and result panels (the action is mocked). |
+| `e2e/waitlist.waitlist.spec.ts` | Browser tests in the `waitlist` project: error, success, duplicate, joining/double press, reduced motion, sizes, keyboard, no-JS posts, comp captures. |
 
 ## How it works
 
@@ -80,7 +83,7 @@ time, so `/` still prerenders as static (`○ /` in `next build`).
 
 ```sh
 npm run lint
-npm test                       # includes __tests__/waitlist.test.ts (temp DBs under os.tmpdir())
+npm test                       # includes __tests__/waitlist.test.ts (temp DBs under os.tmpdir()) and waitlist-ui.test.tsx
 npm run build                  # / stays static; .next/server/app/page.js.nft.json lists migrations/001_waitlist.sql
 npx playwright test            # the waitlist project runs e2e/waitlist.waitlist.spec.ts
 ```

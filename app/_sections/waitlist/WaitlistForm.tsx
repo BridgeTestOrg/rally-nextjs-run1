@@ -219,12 +219,12 @@ function WaitlistFields({ copy, cities, levels, values, fieldErrors }: WaitlistF
       <fieldset className="m-0 min-w-0 border-0 p-0">
         <legend className={`${LABEL} p-0`}>{fields.level}</legend>
         <div
-          className={`grid min-w-0 grid-cols-3 gap-1 rounded-input border bg-paper p-1 ${fieldErrors.level ? CONTROL_ERROR : "border-line"}`}
+          className={`grid min-w-0 grid-cols-3 gap-1 rounded-input border bg-paper p-1 at-sm:grid-cols-[repeat(3,auto)] ${fieldErrors.level ? CONTROL_ERROR : "border-line"}`}
         >
           {levels.map((level) => (
             <label
               key={level.value}
-              className="relative flex min-h-11 min-w-0 cursor-pointer items-center justify-center rounded-[8px] px-2 py-1.5 text-center text-sm font-bold leading-tight text-ink [overflow-wrap:anywhere] has-checked:bg-court has-checked:text-white"
+              className="relative flex min-h-11 min-w-0 cursor-pointer items-center justify-center rounded-[8px] px-2 py-1.5 text-center text-sm font-bold leading-tight break-words text-ink at-sm:px-1.5 has-checked:bg-court has-checked:text-white"
             >
               {/* The native radio keeps tab and arrow-key behavior. It covers
                   its segment (so focus shows the ring there) when checked or
