@@ -47,13 +47,13 @@ const MESSAGE = "m-0 mt-2 text-sm font-semibold leading-snug text-error";
 /**
  * The waitlist form (comps 13–15) and its results (comps 16–17).
  *
- * One native `<form action={formAction}>` serves both hydrated submissions
- * and the no-JavaScript POST: there is no permalink, so a native post
- * returns to the current URL, query string included, and the server renders
- * the returned state. `noValidate` leaves validation to the server action.
+ * One native `<form action={formAction}>` serves hydrated and no-JavaScript
+ * submissions. The fragment-only permalink keeps the current path and query
+ * string and gives React the same key on the request-time POST route.
+ * `noValidate` leaves validation to the server action.
  */
 export function WaitlistForm({ copy, cities, levels }: WaitlistFormProps) {
-  const [state, formAction, pending] = useActionState(joinWaitlist, INITIAL_STATE);
+  const [state, formAction, pending] = useActionState(joinWaitlist, INITIAL_STATE, "#waitlist");
 
   // Count returned states (not pending starts). The fields subtree is keyed
   // on this so every returned state remounts it with fresh defaults, which
