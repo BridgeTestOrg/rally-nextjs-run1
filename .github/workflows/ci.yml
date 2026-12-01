@@ -3,6 +3,7 @@ name: CI
 on:
   push:
     branches: [main]
+  # No branch filter: pull requests into epic/** branches run this too.
   pull_request:
 
 jobs:
@@ -18,3 +19,20 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      # Browser tests run against the build above (one build per job). The
+      # Playwright webServer entries start the weather stub and each app
+      # server with RALLY_NOW, WEATHER_URL and its own DATABASE_PATH.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ms-playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+        env:
+          CI: true
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7

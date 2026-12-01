@@ -1,0 +1,107 @@
+/*
+ * Court drawing (styles.md "Court drawing"). Drawing-only geometry lives here
+ * rather than in global tokens. The wrapper is a one-cell grid: an in-flow
+ * aspect-ratio spacer sets the base size, and the card shares the cell, so
+ * the wrapper grows if the card ever needs more room (text zoom, wrapping).
+ */
+
+.court-art {
+  position: relative;
+  display: grid;
+  width: 100%;
+}
+
+.court-art__spacer,
+.court-art__card {
+  grid-area: 1 / 1;
+}
+
+.court-art__spacer {
+  aspect-ratio: 4 / 5;
+}
+
+.court-art__drawing {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 6px solid #ffffff;
+  border-radius: var(--radius-court);
+  background: #1f7a45;
+  box-shadow: 0 30px 60px rgb(0 0 0 / 25%);
+}
+
+.court-art__net,
+.court-art__kitchen,
+.court-art__centre,
+.court-art__ball {
+  position: absolute;
+  display: block;
+}
+
+.court-art__net {
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 6px;
+  transform: translateY(-50%);
+  background: #ffffff;
+}
+
+.court-art__kitchen {
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgb(255 255 255 / 80%);
+}
+
+.court-art__kitchen--top {
+  top: 32%;
+}
+
+.court-art__kitchen--bottom {
+  top: 68%;
+}
+
+.court-art__centre {
+  left: 50%;
+  width: 3px;
+  transform: translateX(-50%);
+  background: rgb(255 255 255 / 80%);
+}
+
+.court-art__centre--top {
+  top: 0;
+  height: 32%;
+}
+
+.court-art__centre--bottom {
+  top: 68%;
+  bottom: 0;
+}
+
+.court-art__ball {
+  top: 20%;
+  right: 22%;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--color-ball);
+  box-shadow: 0 6px 0 rgb(0 0 0 / 22%);
+}
+
+/* The card sits 16px inside the 6px border on the left, right and bottom. */
+.court-art__card {
+  position: relative;
+  z-index: 1;
+  align-self: end;
+  margin: 22px;
+  margin-top: 0;
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .court-art__spacer {
+    aspect-ratio: 16 / 10;
+  }
+}

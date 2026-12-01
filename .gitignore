@@ -13,6 +13,9 @@
 # testing
 /coverage
 
+# local application database (DATABASE_PATH default) and SQLite sidecars
+/data/rally.db*
+
 # next.js
 /.next/
 /out/
