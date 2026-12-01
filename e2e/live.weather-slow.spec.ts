@@ -59,12 +59,12 @@ test('the page arrives before the cards; the skeleton shimmers, then swaps with 
   await expect(page.locator('#waitlist-heading')).toBeVisible()
   await expect(busy).toBeVisible()
 
-  // The shimmer runs at 1.4 s and stops under reduced motion.
-  const shimmer = live.locator('[data-live-shimmer]').first()
-  expect(await shimmer.evaluate((el) => getComputedStyle(el).animationDuration)).toBe('1.4s')
+  // The shimmer runs at 1.4 s and stops under reduced motion. The shimmer
+  // blocks only exist inside the busy skeleton.
+  const shimmer = busy.locator('[data-live-shimmer]').first()
+  await expect(shimmer).toHaveCSS('animation-duration', '1.4s')
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  expect(await shimmer.evaluate((el) => getComputedStyle(el).animationName)).toBe('none')
-  await expect(busy).toBeVisible()
+  await expect(shimmer).toHaveCSS('animation-name', 'none')
 
   // Then the comp 04 cards replace the skeleton.
   await expect(live.locator('[aria-busy="false"]')).toBeVisible({ timeout: 10_000 })

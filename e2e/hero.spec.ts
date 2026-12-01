@@ -9,7 +9,9 @@ const VIEWPORTS = [
   { name: 'phone', viewport: { width: 390, height: 844 } },
 ]
 
-const visibleText = (page: Page, text: string) => page.getByText(text, { exact: true }).filter({ visible: true })
+// Scoped to the hero card: the live cards (RNX-10) repeat the city names.
+const visibleText = (page: Page, text: string) =>
+  page.locator('[data-active]').getByText(text, { exact: true }).filter({ visible: true })
 
 async function expectDefaultCard(page: Page) {
   await expect(page.locator('[data-active]')).toHaveAttribute('data-active', 'default')
