@@ -38,9 +38,9 @@ export function CourtRow({ row }: CourtRowProps) {
           <h3 id={`court-${row.id}`} className="m-0 text-lg leading-snug font-semibold text-ink">
             {row.name}
           </h3>
-          <p className="m-0 mt-0.5 text-[15px] leading-snug text-muted">{courtMeta(row)}</p>
+          <p className="m-0 mt-0.5 text-sm leading-snug text-muted">{courtMeta(row)}</p>
           <p
-            className={`m-0 mt-1 text-[15px] leading-snug font-semibold ${closed ? "text-badge-grey-text" : "text-court-2"}`}
+            className={`m-0 mt-1 text-sm leading-snug font-semibold ${closed ? "text-badge-grey-text" : "text-court-2"}`}
           >
             {row.statusText}
           </p>
@@ -60,7 +60,7 @@ export function CourtRow({ row }: CourtRowProps) {
           {row.slots.map((slot) => (
             <li
               key={slot.at}
-              className="inline-flex min-h-9 items-center rounded-input border border-line bg-ground px-3 text-[15px] leading-none font-semibold text-ink"
+              className="inline-flex min-h-9 items-center rounded-input border border-line bg-ground px-3 text-sm leading-none font-semibold text-ink"
             >
               {time(new Date(slot.at), row.timeZone)}
             </li>

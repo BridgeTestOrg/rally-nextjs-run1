@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
-import { forwardRef, type FormEvent, type FormHTMLAttributes } from 'react'
+import { forwardRef, type FormHTMLAttributes } from 'react'
 import { describe, expect, test, vi } from 'vitest'
 import type { CourtRow as CourtRowData } from '@/lib/courts'
 import type { Filters } from '@/lib/filters'
@@ -24,7 +24,7 @@ vi.mock('next/form', () => {
         data-replace={String(replace)}
         data-scroll={String(scroll)}
         data-prefetch={String(prefetch)}
-        onSubmit={(event: FormEvent<HTMLFormElement>) => {
+        onSubmit={(event) => {
           onSubmit?.(event)
           event.preventDefault()
         }}
